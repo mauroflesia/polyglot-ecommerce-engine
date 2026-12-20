@@ -14,7 +14,7 @@ class ProductNotFoundError(EcommerceDomainError):
     pass
 
 
-class ClientNotExistsError(EcommerceDomainError):
+class CustomerNotFoundError(EcommerceDomainError):
     pass
 
 
