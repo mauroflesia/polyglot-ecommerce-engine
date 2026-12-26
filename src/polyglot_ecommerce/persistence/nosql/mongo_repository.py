@@ -4,14 +4,15 @@ from typing import Any
 from pymongo.collection import Collection
 from pymongo.database import Database
 
-from polyglot_ecommerce.domain.exceptions import ProductNotFoundError
 from polyglot_ecommerce.domain.enums import AuditEventType
+from polyglot_ecommerce.domain.exceptions import ProductNotFoundError
+
 
 class MongoRepository:
     def __init__(self, db: Database[dict[str, Any]]) -> None:
         self._specs: Collection[dict[str, Any]] = db["product_specs"]
         self._specs.create_index("sku", unique=True)
-        self._audit_events: Collection[dict[str, Any]] = db["audit-events"]
+        self._audit_events: Collection[dict[str, Any]] = db["audit_events"]
         self._audit_events.create_index("event_type")
         self._audit_events.create_index("created_at")
 
@@ -49,17 +50,28 @@ class MongoRepository:
 
         return updated
 
-    def record_audit_event(self, event_type: AuditEventType, payload: dict[str, Any], sku: str | None = None, created_at: datetime | None = None) -> dict[str, Any]:
+    def record_audit_event(
+        self,
+        event_type: AuditEventType,
+        payload: dict[str, Any],
+        sku: str | None = None,
+        created_at: datetime | None = None,
+    ) -> dict[str, Any]:
         event: dict[str, Any] = {
-            "event_type": event_type.value, 
+            "event_type": event_type.value,
             "sku": sku,
             "payload": payload,
             "created_at": created_at or datetime.now(timezone.utc),
-            }
+        }
         self._audit_events.insert_one(dict(event))
         return event
 
-    def query_audit_events(self, event_type: AuditEventType | None = None, sku: str | None = None, since: datetime | None = None) -> list[dict[str, Any]]:
+    def query_audit_events(
+        self,
+        event_type: AuditEventType | None = None,
+        sku: str | None = None,
+        since: datetime | None = None,
+    ) -> list[dict[str, Any]]:
         query_filter: dict[str, Any] = {}
 
         if event_type is not None:
@@ -69,6 +81,8 @@ class MongoRepository:
             query_filter["sku"] = sku
 
         if since is not None:
-            query_filter["created_at"] = {"$gte": since} 
+            query_filter["created_at"] = {"$gte": since}
 
-        return list(self._audit_events.find(query_filter, {"_id": 0}).sort("created_at", -1))
+        return list(
+            self._audit_events.find(query_filter, {"_id": 0}).sort("created_at", -1)
+        )

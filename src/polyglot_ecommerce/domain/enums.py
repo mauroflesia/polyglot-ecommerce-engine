@@ -6,6 +6,7 @@ class OrderStatus(str, Enum):
     CONFIRMED = "CONFIRMED"
     CANCELLED = "CANCELLED"
 
+
 class AuditEventType(str, Enum):
     STOCK_UPDATED = "STOCK_UPDATED"
     PRICE_UPDATED = "PRICE_UPDATED"
