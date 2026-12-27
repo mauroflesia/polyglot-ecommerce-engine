@@ -17,6 +17,7 @@ from polyglot_ecommerce.persistence.sql.database import (
 )
 from polyglot_ecommerce.persistence.sql.models import Base
 from polyglot_ecommerce.persistence.sql.repository import SqlRepository
+from polyglot_ecommerce.services.flash_sale_service import FlashSaleService
 
 
 @pytest.fixture
@@ -57,3 +58,13 @@ def product_cache(redis_client: redis.Redis) -> ProductCacheService:
 @pytest.fixture
 def rate_limiter(redis_client: redis.Redis) -> RateLimiter:
     return RateLimiter(redis_client, max_requests=3, window_seconds=60)
+
+
+@pytest.fixture
+def flash_sale_service(
+    sql_repo: SqlRepository,
+    mongo_repo: MongoRepository,
+    product_cache: ProductCacheService,
+    rate_limiter: RateLimiter,
+) -> FlashSaleService:
+    return FlashSaleService(sql_repo, mongo_repo, product_cache, rate_limiter)
