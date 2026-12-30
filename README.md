@@ -166,12 +166,6 @@ ruff format --check .
 
 ---
 
-## Roadmap
-
-- **Phase V — HTTP API Layer:** Expose `FlashSaleService` via **FastAPI** with dependency injection, Pydantic request/response contracts, and OpenAPI documentation.
-- **Phase VI — Containerization & CI:** Add `Dockerfile` + `docker-compose.yml` (PostgreSQL, MongoDB, Redis) and a GitHub Actions workflow enforcing `ruff`, `mypy --strict`, Alembic migration checks, and `pytest`.
-
----
 
 ## License
 
