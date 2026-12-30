@@ -1,5 +1,9 @@
 # Polyglot E-Commerce & Flash-Sale Engine
 
+[![CI](https://github.com/mauroflesia/polyglot-ecommerce-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/mauroflesia/polyglot-ecommerce-engine/actions/workflows/ci.yml)
+![Python 3.13+](https://img.shields.io/badge/python-3.13%2B-blue)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 A portfolio-grade Python backend engine engineered for high-contention **Flash-Sale** workloads using **Polyglot Persistence**: **SQL (SQLAlchemy 2.0 + Alembic)** for ACID transactional integrity, **MongoDB (PyMongo)** for polymorphic product specifications and audit logging, and **Redis (redis-py)** for Cache-Aside read acceleration and anti-bot rate limiting.
 
 ---
@@ -154,7 +158,7 @@ alembic upgrade head
 All 15 tests run fast and deterministically without external services using real in-memory engines (`sqlite:///:memory:`, `mongomock`, `fakeredis`):
 
 ```bash
-pytest -v
+pytest -v --cov=polyglot_ecommerce --cov-report=term-missing --cov-fail-under=90
 mypy src tests migrations
 ruff check .
 ruff format --check .
@@ -166,3 +170,9 @@ ruff format --check .
 
 - **Phase V — HTTP API Layer:** Expose `FlashSaleService` via **FastAPI** with dependency injection, Pydantic request/response contracts, and OpenAPI documentation.
 - **Phase VI — Containerization & CI:** Add `Dockerfile` + `docker-compose.yml` (PostgreSQL, MongoDB, Redis) and a GitHub Actions workflow enforcing `ruff`, `mypy --strict`, Alembic migration checks, and `pytest`.
+
+---
+
+## License
+
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
