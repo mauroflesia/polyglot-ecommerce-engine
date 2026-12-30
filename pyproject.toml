@@ -22,6 +22,7 @@ dev = [
     "ruff",
     "mongomock",
     "fakeredis",
+    "pytest-cov",
 ]
 
 [tool.setuptools.packages.find]
